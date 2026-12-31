@@ -1,5 +1,4 @@
 // Real end-to-end smoke test: requires OPENAI_API_KEY and outbound API access from this process.
-export {};
 const base=process.env.API_URL||'http://127.0.0.1:8787';
 const response=await fetch(`${base}/api/launch/stream`,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({
  productName:'Smoke test launch',businessName:'Novara Demo',productBrief:'Launch a small web product with a clear landing page, a lead form, analytics, and a short announcement. Review readiness and prepare an email and WhatsApp message.',
