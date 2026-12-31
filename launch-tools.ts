@@ -28,7 +28,7 @@ async function assertPublicHttps(raw: string) {
 export const inspectPublicWebsite = tool({
   name: 'inspect_public_website',
   description: 'Safely fetch a public HTTPS website and inspect its HTML structure, metadata, headings, links, image alt coverage and forms. This is not a visual browser test.',
-  parameters: z.object({ url: z.string() }),
+  parameters: z.object({ url: z.string().url() }),
   async execute({ url: rawUrl }) {
     try {
       let url = await assertPublicHttps(rawUrl);
@@ -77,9 +77,9 @@ export function extractTasks(brief: string, launchDate = '', constraints = '') {
 export const extractLaunchTasks = tool({
   name: 'extract_launch_tasks',
   description: 'Convert a rough launch brief into concrete, sequenced tasks with dependencies.',
-  parameters: z.object({ brief: z.string(), launchDate: z.string().nullable(), constraints: z.string().nullable() }),
+  parameters: z.object({ brief: z.string(), launchDate: z.string().optional(), constraints: z.string().optional() }),
   async execute({ brief, launchDate, constraints }) {
-    return JSON.stringify(extractTasks(brief, launchDate ?? '', constraints ?? ''));
+    return JSON.stringify(extractTasks(brief, launchDate, constraints));
   }
 });
 
@@ -105,9 +105,9 @@ export const checkLaunchReadiness = tool({
   description: 'Score readiness using a consistent rubric and return evidence gaps. Do not claim a live URL was browsed or tested by this tool.',
   parameters: z.object({
     productBrief: z.string(), audience: z.string(), launchDate: z.string(),
-    assets: z.string(), constraints: z.string(), websiteUrl: z.string().nullable()
+    assets: z.string(), constraints: z.string(), websiteUrl: z.string().optional()
   }),
-  async execute(input) { return JSON.stringify(readinessReport({ ...input, websiteUrl: input.websiteUrl ?? '' })); }
+  async execute(input) { return JSON.stringify(readinessReport(input)); }
 });
 
 export function ownerChecklist(launchDate: string, productName: string) {
