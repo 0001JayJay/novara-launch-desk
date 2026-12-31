@@ -1,1 +1,1 @@
-import { defineConfig } from 'vite'; import react from '@vitejs/plugin-react'; export default defineConfig({plugins:[react()],server:{proxy:{'/api':'http://localhost:8787'}}});
+import { defineConfig } from 'vite'; import react from '@vitejs/plugin-react'; export default defineConfig({plugins:[react()],server:{allowedHosts:[process.env.RAILWAY_PUBLIC_DOMAIN].filter(Boolean) as string[],proxy:{'/api':`http://localhost:${process.env.API_PORT||8787}`}}});
